@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyclone Game Control Panel</title>
+<link rel="icon" href="data:,">
+<style>
+/*@include panel.css*/
+</style>
+</head>
+<body>
+<div id="panel">Loading…</div>
+<noscript><p style="text-align:center">The control panel needs JavaScript. Open http://192.168.4.1 in a full browser.</p></noscript>
+<script>
+/*@include meta.js*/
+/*@include panel.js*/
+"use strict";
+createPanel(document.getElementById("panel"), {
+  preview: true,
+  interval: { busy: 300, idle: 1000 },
+  async api(method, path, params, body) {
+    const query = new URLSearchParams(params).toString();
+    const options = { method, cache: "no-store" };
+    let url = path;
+    if (method === "POST" && body === undefined) {
+      options.headers = { "Content-Type": "application/x-www-form-urlencoded" };
+      options.body = query;
+    } else {
+      if (query) url += "?" + query;
+      if (body !== undefined) {
+        options.headers = { "Content-Type": "application/json" };
+        options.body = body;
+      }
+    }
+    /* A request that hangs must not stall the status updates. */
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 8000);
+    try {
+      const r = await fetch(url, { ...options, signal: abort.signal });
+      return { status: r.status, text: await r.text() };
+    } finally {
+      clearTimeout(timer);
+    }
+  },
+});
+</script>
+</body>
+</html>

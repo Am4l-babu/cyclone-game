@@ -74,5 +74,5 @@
     <rect x="550" y="196" width="46" height="6" rx="3" fill="#e94560"/>
   </g>
 
-  <text x="290" y="228" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#8fa3c7">ESP8266  ·  WS2812B x24  ·  WiFi Web UI  ·  6 Levels</text>
+  <text x="290" y="228" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#8fa3c7">v3  ·  ESP8266  ·  WS2812B 24+6  ·  Wi-Fi Web UI  ·  14 Modes</text>
 </svg>
